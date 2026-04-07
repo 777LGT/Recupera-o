@@ -1,0 +1,93 @@
+using System;
+
+namespace PedraPapelTesoura
+{
+   
+    class Jogador
+    {
+        public string Escolha;
+
+        public void FazerEscolha()
+        {
+            Console.WriteLine("Escolha: Pedra, Papel ou Tesoura");
+            Escolha = Console.ReadLine().ToLower();
+        }
+    }
+
+    class Computador : Jogador
+    {
+        public void SortearEscolha()
+        {
+            Random random = new Random();
+            int numero = random.Next(1, 4);
+
+            if (numero == 1)
+                Escolha = "pedra";
+            else if (numero == 2)
+                Escolha = "papel";
+            else
+                Escolha = "tesoura";
+
+            Console.WriteLine("Computador escolheu: " + Escolha);
+        }
+    }
+
+    class Jogo
+    {
+        static void Main(string[] args)
+        {
+            Jogador jogador = new Jogador();
+            Computador pc = new Computador();
+
+            int rodadas = 3;
+
+            for (int i = 1; i <= rodadas; i++)
+            {
+                Console.WriteLine("\nRodada " + i);
+
+                jogador.FazerEscolha();
+                pc.SortearEscolha();
+
+                VerificarResultado(jogador.Escolha, pc.Escolha);
+            }
+
+            Console.WriteLine("\nFim do jogo!");
+            Console.ReadKey();
+        }
+
+        static void VITORIA()
+        {
+            Console.WriteLine("Você venceu!");
+        }
+
+        static void DERROTA()
+        {
+            Console.WriteLine("Você perdeu!");
+        }
+
+        static void EMPATE()
+        {
+            Console.WriteLine("Empate!");
+        }
+
+        static void VerificarResultado(string jogador, string pc)
+        {
+            if (jogador == pc)
+            {
+                EMPATE();
+            }
+            else if (
+                (jogador == "pedra" && pc == "tesoura") ||
+                (jogador == "papel" && pc == "pedra") ||
+                (jogador == "tesoura" && pc == "papel")
+            )
+            {
+                VITORIA();
+            }
+            else
+            {
+                DERROTA();
+            }
+        }
+    }
+}
